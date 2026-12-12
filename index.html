@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>KodBozor — tayyor kodlar sotuvi</title>
+<meta name="claude:search" content="Tayyor dasturiy kodlar sotiladigan o’zbekcha katalog sayti. Telegram botlar, veb-shablonlar, Python skriptlar va mobil ilova manba kodlari ko’rsatiladi; toifa bo’yicha filtrlash va Telegram orqali sotib olish mumkin. Och fonda to’q ko’k va sariq urg’uli, ixcham dizayn.">
+<meta name="description" content="Tayyor kodlar: Telegram botlar, veb-shablonlar, Python skriptlar, mobil ilovalar. Tanlang va Telegram orqali sotib oling.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f6;--card:#ffffff;--ink:#14213d;--muted:#5b667d;--line:#d5dbe6;
+  --blue:#2f5bff;--onblue:#ffffff;--lemon:#ffe45c;--onlemon:#14213d;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1424;--card:#172038;--ink:#eef1f8;--muted:#9aa6c2;--line:#2a3556;--blue:#6f8cff;--onblue:#0e1424;--lemon:#ffe45c;--onlemon:#14213d}
+}
+:root[data-theme="dark"]{--bg:#0e1424;--card:#172038;--ink:#eef1f8;--muted:#9aa6c2;--line:#2a3556;--blue:#6f8cff;--onblue:#0e1424;--lemon:#ffe45c;--onlemon:#14213d}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;font-size:16px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.02em}
+.logo b{background:var(--lemon);color:var(--onlemon);padding:0 6px;border-radius:6px}
+header a{color:var(--ink);font-weight:600;text-decoration:none}
+.hero{display:grid;gap:28px;padding:28px 0 36px;align-items:center}
+@media(min-width:760px){.hero{grid-template-columns:1.1fr .9fr}}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.02;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
+.hero p{color:var(--muted);max-width:46ch;margin:0 0 20px;font-size:18px}
+.btn{display:inline-block;background:var(--blue);color:var(--onblue);font:inherit;font-weight:600;padding:12px 20px;border-radius:10px;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,.chip:focus-visible,a:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+.code{background:#10182e;color:#cfe0ff;border-radius:14px;padding:18px;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;border:1px solid var(--line)}
+.code i{font-style:normal;color:#ffe45c}.code em{font-style:normal;color:#7ee0a8}.code s{text-decoration:none;color:#7f8db3}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 16px}
+.chip{flex:none;font:inherit;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;background:var(--lemon);color:var(--onlemon);padding:2px 10px;border-radius:6px}
+.card h3{margin:0;font-size:20px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.price{font-weight:800;font-size:20px}
+.how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:40px}
+.how h2{margin:0 0 10px;font-size:24px}
+.how ol{margin:0;padding-left:20px;color:var(--muted)}
+.how li{margin:4px 0}
+.zayavka{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:24px}
+.zayavka h2{margin:0 0 4px;font-size:24px}
+.zayavka .sub{margin:0 0 16px;color:var(--muted)}
+.zayavka label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+.zayavka input,.zayavka select,.zayavka textarea{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.zayavka input:focus-visible,.zayavka select:focus-visible,.zayavka textarea:focus-visible{outline:3px solid var(--lemon);outline-offset:1px}
+.zayavka .btn{width:100%;margin-top:16px;font-size:17px}
+#ok{display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--lemon);color:var(--onlemon);font-weight:600}
+footer{padding:20px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.btn:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Kod<b>Bozor</b></div>
+    <a href="#katalog">Katalog</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Tayyor kodlar. Vaqtingizni tejang.</h1>
+      <p>Telegram botlar, veb-saytlar, Python skriptlar va mobil ilovalar. Tanlang, Telegram orqali to’lang, kodni oling.</p>
+      <a class="btn" href="#katalog">Katalogni ko’rish</a>
+    </div>
+    <pre class="code" aria-hidden="true"><s># Buyurtma tayyor</s>
+<i>from</i> kodbozor <i>import</i> bot
+
+<i>@bot.command</i>(<em>"start"</em>)
+<i>def</i> salom(msg):
+    msg.reply(<em>"Xush kelibsiz!"</em>)
+
+bot.run()</pre>
+  </section>
+
+  <section id="katalog">
+    <div class="chips" id="chips" role="group" aria-label="Toifalar"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="zayavka" id="zayavka">
+    <h2>Zayavka qoldiring</h2>
+    <p class="sub">Ma’lumotlaringizni yozing, zayavka Telegramda sotuvchiga yuboriladi.</p>
+    <form id="zf" autocomplete="on">
+      <label for="zn">Ismingiz</label>
+      <input id="zn" name="name" required autocomplete="name">
+      <label for="zp">Telefon raqamingiz</label>
+      <input id="zp" name="phone" type="tel" required placeholder="+998 90 123 45 67" autocomplete="tel">
+      <label for="zk">Qaysi kod kerak</label>
+      <select id="zk" name="code" required></select>
+      <label for="zt">To’lov turi</label>
+      <select id="zt" name="pay" required>
+        <option>Click</option>
+        <option>Payme</option>
+        <option>Uzum Bank</option>
+        <option>Karta orqali o’tkazma (Uzcard/Humo)</option>
+      </select>
+      <label for="zc">Qo’shimcha izoh (ixtiyoriy)</label>
+      <textarea id="zc" name="note" rows="3"></textarea>
+      <button class="btn" type="submit">Zayavkani yuborish</button>
+      <div id="ok" role="status"></div>
+    </form>
+  </section>
+
+  <section class="how">
+    <h2>Qanday sotib olinadi</h2>
+    <ol>
+      <li>Kerakli kodni tanlab, zayavka qoldiring.</li>
+      <li>Sotuvchi Telegramda siz bilan bog’lanadi va tanlangan usul bo’yicha to’lov rekvizitlarini yuboradi.</li>
+      <li>To’lovdan keyin kod havolasini olasiz.</li>
+    </ol>
+  </section>
+
+  <footer>© 2026 KodBozor. Barcha kodlar ishlashi kafolatlanadi, nosozlik bo’lsa yordam beramiz.</footer>
+</div>
+
+<script>
+var TG = "kodfoydalanuvchi"; // Telegram foydalanuvchi nomingizni shu yerga yozing
+var items = [
+  {n:"Do’kon boti", c:"Telegram bot", d:"Mahsulotlar katalogi, savatcha va buyurtmalarni adminga yuboradi.", p:50000},
+  {n:"Test o’tkazish boti", c:"Telegram bot", d:"Savollar bazasi, ball hisoblash va natijalar jadvali.", p:45000},
+  {n:"Portfolio sayt", c:"Veb-shablon", d:"Telefonga moslangan bir sahifali shaxsiy sayt, tayyor HTML/CSS.", p:40000},
+  {n:"Restoran menyusi", c:"Veb-shablon", d:"Taomlar toifalari, narxlar va buyurtma tugmasi bilan menyu sayti.", p:55000},
+  {n:"Excel ma’lumot tozalovchi", c:"Python skript", d:"Takroriy qatorlarni olib tashlaydi va jadvalni tartiblaydi.", p:30000},
+  {n:"Vazifalar ilovasi", c:"Mobil ilova", d:"Kunlik rejalar, eslatmalar va tugatilgan ishlar hisobi.", p:60000}
+];
+var cats = ["Hammasi"]; items.forEach(function(i){ if(cats.indexOf(i.c)<0) cats.push(i.c); });
+var cur = "Hammasi";
+function som(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ") + " so’m"; }
+function render(){
+  var ch = document.getElementById("chips"); ch.innerHTML = "";
+  cats.forEach(function(c){
+    var b = document.createElement("button"); b.className = "chip"; b.textContent = c;
+    b.setAttribute("aria-pressed", c===cur); b.onclick = function(){ cur = c; render(); };
+    ch.appendChild(b);
+  });
+  var g = document.getElementById("grid"); g.innerHTML = "";
+  items.filter(function(i){ return cur==="Hammasi" || i.c===cur; }).forEach(function(i){
+    var a = document.createElement("article"); a.className = "card";
+    a.innerHTML = '<span class="tag"></span><h3></h3><p></p><div class="row"><span class="price"></span><button class="btn" type="button">Zayavka qoldirish</button></div>';
+    a.querySelector(".tag").textContent = i.c;
+    a.querySelector("h3").textContent = i.n;
+    a.querySelector("p").textContent = i.d;
+    a.querySelector(".price").textContent = som(i.p);
+    a.querySelector("button").onclick = function(){ pick(i.n); };
+    g.appendChild(a);
+  });
+}
+var sel = document.getElementById("zk");
+items.forEach(function(i){ var o = document.createElement("option"); o.value = i.n; o.textContent = i.n + " — " + som(i.p); sel.appendChild(o); });
+function pick(name){
+  sel.value = name;
+  document.getElementById("zayavka").scrollIntoView({behavior:"smooth"});
+  setTimeout(function(){ document.getElementById("zn").focus(); }, 400);
+}
+document.getElementById("zf").addEventListener("submit", function(e){
+  e.preventDefault();
+  var t = "Yangi zayavka\nIsm: " + document.getElementById("zn").value +
+    "\nTelefon: " + document.getElementById("zp").value +
+    "\nKod: " + sel.value +
+    "\nTo’lov turi: " + document.getElementById("zt").value;
+  var note = document.getElementById("zc").value.trim();
+  if(note) t += "\nIzoh: " + note;
+  window.open("https://t.me/" + TG + "?text=" + encodeURIComponent(t), "_blank");
+  var ok = document.getElementById("ok");
+  ok.textContent = "Telegram ochildi. Xabarni yuboring, zayavkangiz shundan keyin qabul qilinadi.";
+  ok.style.display = "block";
+});
+render();
+</script>
+</body>
+</html>
